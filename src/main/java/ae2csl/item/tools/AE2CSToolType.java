@@ -13,27 +13,18 @@ import net.minecraftforge.common.util.EnumHelper;
 
 public enum AE2CSToolType {
 
-    METEOR("meteor",
-            (int) (net.minecraft.item.Item.ToolMaterial.DIAMOND.getMaxUses() * 0.9),
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getEfficiency(),
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getAttackDamage(),
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getHarvestLevel(),
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getEnchantability()
-    ),
-    ENDER("ender",
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getMaxUses(),
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getEfficiency(),
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getAttackDamage(),
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getHarvestLevel(),
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getEnchantability()
-    ),
-    RESONATING("resonating",
-            (int) (net.minecraft.item.Item.ToolMaterial.DIAMOND.getMaxUses() * 1.8),
-            net.minecraft.item.Item.ToolMaterial.GOLD.getEfficiency(),
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getAttackDamage(),
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getHarvestLevel(),
-            net.minecraft.item.Item.ToolMaterial.DIAMOND.getEnchantability()
-    );
+    // 1.12.2 has no netherite tier, so the upstream (1.16) netherite values are mapped explicitly
+    // instead of borrowing a vanilla ToolMaterial:
+    //   durability 2031 -> meteor keeps ~90% (guide), resonating is 2x meteor (guide)
+    //   mining speed 9  -> matches netherite, resonating keeps gold speed 12
+    //   harvest level   -> meteor/ender stay 3 (= diamond, the highest level vanilla 1.12.2 requires);
+    //                      resonating is set to 10 so it outranks every tiered block other mods gate
+    //                      (netherite-like tools sit at 4, cobalt/ardite-style gating rarely goes past 5)
+    //   attack damage stays at the diamond value (the guide only promises mining level, speed and
+    //   durability); enchantability is tuned per tier instead: resonating 50 > ender 30 = meteor 30
+    METEOR("meteor", 1827, 9.0F, 3.0F, 3, 30),
+    ENDER("ender", 1561, 8.0F, 3.0F, 3, 30),
+    RESONATING("resonating", 3654, 12.0F, 3.0F, 10, 50);
 
     private final String name;
     private final Item.ToolMaterial toolMaterial;

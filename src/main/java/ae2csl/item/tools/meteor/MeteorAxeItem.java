@@ -6,7 +6,8 @@ import net.minecraft.item.ItemAxe;
 // Meteor tools are base-performance only: no ME network linking (see ae2guide/pure_crystal_tools.md).
 public class MeteorAxeItem extends ItemAxe {
     public MeteorAxeItem() {
-        super(AE2CSToolType.METEOR.getToolMaterial(), AE2CSToolType.METEOR.getToolMaterial().getAttackDamage() + 6.0F, -3.0F);
+        // ItemAxe's damage/speed arguments are the final attribute values, not bonuses.
+        super(AE2CSToolType.METEOR.getToolMaterial(), 9.0F, -3.0F);
         setTranslationKey("meteor_axe");
     }
 }

@@ -11,7 +11,8 @@ import net.minecraft.item.ItemAxe;
 public class EnderAxeItem extends ItemAxe implements LinkableTool {
 
     public EnderAxeItem() {
-        super(AE2CSToolType.ENDER.getToolMaterial(), AE2CSToolType.ENDER.getToolMaterial().getAttackDamage() + 5.0F, -3.0F);
+        // ItemAxe's damage/speed arguments are the final attribute values, not bonuses.
+        super(AE2CSToolType.ENDER.getToolMaterial(), 8.0F, -3.0F);
         setTranslationKey("ender_axe");
     }
 }

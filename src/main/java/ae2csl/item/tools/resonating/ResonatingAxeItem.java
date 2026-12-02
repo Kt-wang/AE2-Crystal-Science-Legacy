@@ -20,7 +20,9 @@ public class ResonatingAxeItem extends ItemAxe implements LinkableTool, Intrinsi
         new IntrinsicEnchantment(Enchantments.SHARPNESS, 3);
 
     public ResonatingAxeItem() {
-        super(AE2CSToolType.RESONATING.getToolMaterial(), AE2CSToolType.RESONATING.getToolMaterial().getAttackDamage() + 6.0F, -3.0F);
+        // ItemAxe's damage/speed arguments are the final attribute values, not bonuses:
+        // 10.0 damage (top of the three sets) and -1.0 attack speed (3.0 swings/s, handier than any axe).
+        super(AE2CSToolType.RESONATING.getToolMaterial(), 10.0F, -1.0F);
         setTranslationKey("resonating_axe");
     }
 
