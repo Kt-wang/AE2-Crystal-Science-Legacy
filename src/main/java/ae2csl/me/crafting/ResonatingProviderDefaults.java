@@ -15,6 +15,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import javax.annotation.Nullable;
+
 public final class ResonatingProviderDefaults {
 
     public static final int DEFAULT_INPUT_SLOTS = 81;
@@ -22,9 +24,9 @@ public final class ResonatingProviderDefaults {
     private ResonatingProviderDefaults() {}
 
     public static List<Optional<EncodedResonatingPattern.Target>> readTargets(ItemStack stack) {
-        NBTTagCompound data = AE2CSDataComponents.getSideConfig(stack); // reuse NBT storage
-        if (data == null || !data.hasKey("defaults")) return emptyTargets();
-        return readTargetsFromNBT(data.getCompoundTag("defaults"));
+        NBTTagCompound data = defaultsTag(stack);
+        if (data == null) return emptyTargets();
+        return readTargetsFromNBT(data);
     }
 
     public static void writeTargets(ItemStack stack, List<Optional<EncodedResonatingPattern.Target>> targets) {
@@ -39,9 +41,8 @@ public final class ResonatingProviderDefaults {
     }
 
     public static int getSelectedInput(ItemStack stack) {
-        NBTTagCompound data = AE2CSDataComponents.getSideConfig(stack);
-        if (data == null || !data.hasKey("defaults")) return 0;
-        return data.getCompoundTag("defaults").getInteger("selected");
+        NBTTagCompound data = defaultsTag(stack);
+        return data == null ? 0 : data.getInteger("selected");
     }
 
     public static void setSelectedInput(ItemStack stack, int selected) {
@@ -74,6 +75,25 @@ public final class ResonatingProviderDefaults {
     }
 
     // ---- NBT helpers ----
+
+    /**
+     * 读取物品上的默认目标根标签。
+     * 注意：写入用的是 {@code KEY_RESONATING_PROVIDER_DEFAULTS}，读取必须用同一个键
+     * （历史上这里错用了 {@code getSideConfig} → KEY_SIDE_CONFIG，导致物品形态永远读不到）。
+     */
+    @Nullable
+    private static NBTTagCompound defaultsTag(ItemStack stack) {
+        if (stack.isEmpty() || !stack.hasTagCompound()) {
+            return null;
+        }
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag == null || !tag.hasKey(AE2CSDataComponents.KEY_RESONATING_PROVIDER_DEFAULTS, 10)) {
+            return null;
+        }
+        NBTTagCompound root = tag.getCompoundTag(AE2CSDataComponents.KEY_RESONATING_PROVIDER_DEFAULTS);
+        // 兼容旧写法：内容包在 "defaults" 子标签里
+        return root.hasKey("defaults", 10) ? root.getCompoundTag("defaults") : root;
+    }
     private static NBTTagCompound writeTargetsToNBT(List<Optional<EncodedResonatingPattern.Target>> targets) {
         NBTTagCompound tag = new NBTTagCompound();
         tag.setInteger("count", targets.size());
