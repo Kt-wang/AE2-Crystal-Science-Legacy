@@ -62,6 +62,8 @@ public class TileCrystalAggregator extends AENetworkedPoweredTile implements IIn
             ItemStack output = inventory.get(3);
             canCraft = output.isEmpty()
                 || (output.isItemEqual(result)
+                    // NBT-blind isItemEqual would merge our enchanted book into a plain one
+                    && ItemStack.areItemStackTagsEqual(output, result)
                     && output.getCount() + result.getCount() <= output.getMaxStackSize());
             if (canCraft) currentProcessTime = recipe.getProcessTime();
         }

@@ -9,9 +9,14 @@ import ae2csl.recipe.crystal_aggregator.CrystalAggregatorRecipe;
 import ae2csl.recipe.crystal_pulverizer.CrystalPulverizerRecipe;
 
 import com.google.gson.*;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentData;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemEnchantedBook;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.util.JsonUtils;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.common.crafting.JsonContext;
 
@@ -77,6 +82,32 @@ public class AE2CSRecipeSerializers {
     }
 
     private static ItemStack deserializeItemStack(JsonObject json, JsonContext ctx) {
-        return CraftingHelper.getItemStack(json, ctx);
+        ItemStack stack = CraftingHelper.getItemStack(json, ctx);
+        if (json.has("enchantments")) {
+            applyEnchantments(stack, JsonUtils.getJsonArray(json, "enchantments"));
+        }
+        return stack;
+    }
+
+    /**
+     * 1.12.2 stores enchantments as numeric ids, so writing one into a recipe's "nbt" string would
+     * silently degrade to id 0 (and is not stable across modpacks). Resolve by registry name instead.
+     * Enchanted books keep enchantments in StoredEnchantments, which needs the dedicated helper.
+     */
+    private static void applyEnchantments(ItemStack stack, JsonArray enchantments) {
+        for (JsonElement element : enchantments) {
+            JsonObject obj = element.getAsJsonObject();
+            ResourceLocation id = new ResourceLocation(JsonUtils.getString(obj, "enchantment"));
+            Enchantment enchantment = Enchantment.REGISTRY.getObject(id);
+            if (enchantment == null) {
+                throw new JsonSyntaxException("Unknown enchantment '" + id + "'");
+            }
+            int level = JsonUtils.getInt(obj, "level", 1);
+            if (stack.getItem() == Items.ENCHANTED_BOOK) {
+                ItemEnchantedBook.addEnchantment(stack, new EnchantmentData(enchantment, level));
+            } else {
+                stack.addEnchantment(enchantment, level);
+            }
+        }
     }
 }

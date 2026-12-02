@@ -37,7 +37,10 @@ public class ToolLinkableHandler implements IGridLinkableHandler {
         if (stack.getItem() instanceof LinkableTool)
             return true;
 
-        // Check for ENDER_LINK enchantment
+        // The ENDER_LINK enchantment only grants linking to tools.
+        if (!AE2CSEnchantments.isTool(stack))
+            return false;
+
         int level = EnchantmentHelper.getEnchantmentLevel(AE2CSEnchantments.ENDER_LINK, stack);
         return level > 0;
     }

@@ -368,6 +368,8 @@ item.ae2csl.resonating_pattern_converter=Resonating Pattern Converter
 # Tool Linking Tooltips
 ae2csl.tooltip.tool.linked=[Linked] Dim %s, Pos %s,%s,%s
 ae2csl.tooltip.tool.unlinked=[Unlinked] Put this item into a Wireless Access Point to link
+enchantment.ae2csl.ender_link=Ender Link
+ae2csl.tooltip.ender_link_book.effect=Link to a Wireless Access Point; block breaks and mob kills send drops into the ME network
 ae2csl.item.pattern_provider_upgrade.tooltip=Upgrades a Simple Pattern Provider into a Pattern Provider
 ae2csl.item.resonating_pattern_provider_upgrade.tooltip=Upgrades a Pattern Provider into a Resonating Pattern Provider
 ae2csl.item.meteor_pattern_provider_upgrade.tooltip=Upgrades a Pattern Provider into a Meteorite Pattern Provider

@@ -7,6 +7,7 @@ import ae2csl.AE2CrystalScienceLegacy;
 import ae2csl.Tags;
 import ae2csl.init.AE2CSBlockEntities;
 import ae2csl.init.AE2CSBlocks;
+import ae2csl.init.AE2CSEnchantments;
 import ae2csl.init.AE2CSItems;
 import ae2csl.init.AE2CSSounds;
 import ae2.recipes.AERecipeTypes;
@@ -34,6 +35,7 @@ public class RegistryHandler {
         MinecraftForge.EVENT_BUS.register(AE2CSBlocks.class);
         MinecraftForge.EVENT_BUS.register(AE2CSItems.class);
         MinecraftForge.EVENT_BUS.register(AE2CSSounds.class);
+        MinecraftForge.EVENT_BUS.register(AE2CSEnchantments.class);
     }
 
     public static void init() {

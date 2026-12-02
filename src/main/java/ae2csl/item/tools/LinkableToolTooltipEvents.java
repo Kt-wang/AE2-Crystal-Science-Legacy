@@ -1,7 +1,10 @@
 package ae2csl.item.tools;
 
 import ae2csl.api.ids.AE2CSConstants;
+import ae2csl.init.AE2CSEnchantments;
 import net.minecraft.client.resources.I18n;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -17,6 +20,13 @@ public class LinkableToolTooltipEvents {
     public static void onTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
         if (stack.isEmpty()) return;
+
+        if (isEnderLinkBook(stack)) {
+            event.getToolTip().add(TextFormatting.GRAY
+                + I18n.format("ae2csl.tooltip.ender_link_book.effect"));
+            return;
+        }
+
         if (!ToolLinkableHandler.INSTANCE.canLink(stack)) return;
         int[] pos = LinkableTool.getLinkedPosition(stack);
         if (pos != null) {
@@ -24,5 +34,14 @@ public class LinkableToolTooltipEvents {
         } else {
             event.getToolTip().add(TextFormatting.RED + I18n.format("ae2csl.tooltip.tool.unlinked"));
         }
+    }
+
+    /**
+     * Enchanted books keep their enchantments in StoredEnchantments, so getEnchantmentLevel() would
+     * report 0 here; EnchantmentHelper.getEnchantments() has the book-specific handling.
+     */
+    private static boolean isEnderLinkBook(ItemStack stack) {
+        if (stack.getItem() != Items.ENCHANTED_BOOK) return false;
+        return EnchantmentHelper.getEnchantments(stack).containsKey(AE2CSEnchantments.ENDER_LINK);
     }
 }

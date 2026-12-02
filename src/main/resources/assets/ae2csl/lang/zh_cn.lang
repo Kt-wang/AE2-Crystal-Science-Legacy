@@ -374,6 +374,8 @@ item.ae2csl.resonating_pattern_converter=谐振样板转换器
 # 工具链接提示
 ae2csl.tooltip.tool.linked=[已链接] 维度 %s，坐标 %s,%s,%s
 ae2csl.tooltip.tool.unlinked=[未链接] 将此物品放入无线访问节点以链接
+enchantment.ae2csl.ender_link=末影链接
+ae2csl.tooltip.ender_link_book.effect=可链接至无线访问节点，破坏方块或击杀生物时掉落物自动收入 ME 网络
 ae2csl.item.pattern_provider_upgrade.tooltip=将初级样板供应器升级为样板供应器
 ae2csl.item.resonating_pattern_provider_upgrade.tooltip=将样板供应器升级为谐振样板供应器
 ae2csl.item.meteor_pattern_provider_upgrade.tooltip=将样板供应器升级为自装配式样板供应器
