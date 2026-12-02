@@ -43,7 +43,6 @@ public class TileQuartzGrindstone extends AENetworkedPoweredTile implements IInv
     private int activeRecipeEnergyCost;
     private boolean isActive;
     private boolean needRefreshRecipe = true;
-    @Nullable private ResourceLocation activeRecipeId;
     private NonNullList<ItemStack> inventory = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
 
     public TileQuartzGrindstone() { super(MAX_POWER); }
@@ -186,6 +185,6 @@ public class TileQuartzGrindstone extends AENetworkedPoweredTile implements IInv
     @Override public ae2csl.machine.SideConfigData getSideConfig() { return sideConfig; }
     @Override public int getMachineGuiId() { return ae2csl.client.gui.GuiHandler.GUI_QUARTZ_GRINDSTONE; }
 
-    @Override public void readFromNBT(NBTTagCompound c) { super.readFromNBT(c); sideConfig.readFromNBT(c); recipeProgress = c.getInteger("recipeProgress"); activeRecipeEnergyCost = c.getInteger("activeRecipeEnergyCost"); isActive = c.getBoolean("isActive"); if (c.hasKey("activeRecipeId")) activeRecipeId = new ResourceLocation(c.getString("activeRecipeId")); inventory = NonNullList.withSize(SLOTS, ItemStack.EMPTY); ItemStackHelper.loadAllItems(c, inventory); }
-    @Override public NBTTagCompound writeToNBT(NBTTagCompound c) { super.writeToNBT(c); sideConfig.writeToNBT(c); c.setInteger("recipeProgress", recipeProgress); c.setInteger("activeRecipeEnergyCost", activeRecipeEnergyCost); c.setBoolean("isActive", isActive); if (activeRecipeId != null) c.setString("activeRecipeId", activeRecipeId.toString()); ItemStackHelper.saveAllItems(c, inventory); return c; }
+    @Override public void readFromNBT(NBTTagCompound c) { super.readFromNBT(c); sideConfig.readFromNBT(c); recipeProgress = c.getInteger("recipeProgress"); activeRecipeEnergyCost = c.getInteger("activeRecipeEnergyCost"); isActive = c.getBoolean("isActive"); inventory = NonNullList.withSize(SLOTS, ItemStack.EMPTY); ItemStackHelper.loadAllItems(c, inventory); }
+    @Override public NBTTagCompound writeToNBT(NBTTagCompound c) { super.writeToNBT(c); sideConfig.writeToNBT(c); c.setInteger("recipeProgress", recipeProgress); c.setInteger("activeRecipeEnergyCost", activeRecipeEnergyCost); c.setBoolean("isActive", isActive); ItemStackHelper.saveAllItems(c, inventory); return c; }
 }

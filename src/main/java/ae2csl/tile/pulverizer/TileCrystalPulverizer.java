@@ -146,6 +146,15 @@ public class TileCrystalPulverizer extends AENetworkedPoweredTile implements IIn
         if (id == null) return null;
         for (CrystalPulverizerRecipe r : AE2CSRecipeRegistry.<CrystalPulverizerRecipe>getRecipes("crystal_pulverizer"))
             if (r != null && id.equals(getRecipeId(r))) return r;
+
+        // 旧存档：1.0.4 及之前存的是「产物物品名」，同产物有多条配方时会串。
+        // 这里用「产物名 + 当前输入匹配」兜底，升级后不至于白丢一次进度。
+        ItemStack input = inventory.get(0);
+        for (CrystalPulverizerRecipe r : AE2CSRecipeRegistry.<CrystalPulverizerRecipe>getRecipes("crystal_pulverizer")) {
+            if (r == null) continue;
+            ResourceLocation legacy = r.getResult().getItem().getRegistryName();
+            if (id.equals(legacy) && r.matches(input)) return r;
+        }
         return null;
     }
     private static ResourceLocation getRecipeId(CrystalPulverizerRecipe r) {
