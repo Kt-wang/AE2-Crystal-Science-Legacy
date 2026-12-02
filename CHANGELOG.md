@@ -6,6 +6,8 @@
 
 ### 修复
 
+- `EnderInterfaceLogic.readFromNBT` 读档不再跳过范围夹取：0 / 负数 / 超大值会被夹到 1–9，避免吸收范围异常 AABB。
+- 末影发射器自动范围与纯水晶发电量现在真正读取 `AE2CrystalScience.cfg` 的两个配置项。
 - 谐振样板供应器的默认目标「拆了再放就丢」：`ResonatingProviderDefaults` 写入用 `KEY_RESONATING_PROVIDER_DEFAULTS`，
   读取却用了 `AE2CSDataComponents.getSideConfig()`（`KEY_SIDE_CONFIG`），物品形态永远读不到数据。
   统一为同一个键（兼容旧的 `defaults` 子标签），顺带修复 `ResonatingLinkerItem.hasStoredTargets()` 永远返回 false。

@@ -141,7 +141,9 @@ public class EnderInterfaceLogic extends IntegratedInterfaceLogic {
         super.readFromNBT(tag);
         absorbConfigInventory.readFromChildTag(tag, "absorb_config");
         if (tag.hasKey("absorbRange")) {
-            range = tag.getInteger("absorbRange");
+            // 读档时同样夹取：旧存档 / 手改 NBT 里的 0、负数或超大值会让 doAbsorbWork 构造
+            // 异常 AABB（范围过大卡顿、或 min>max 的反向包围盒）。
+            range = Math.max(1, Math.min(tag.getInteger("absorbRange"), MAX_ABSORB_RANGE));
         }
         this.onConfigChanged();
         onAbsorbConfigChange();
