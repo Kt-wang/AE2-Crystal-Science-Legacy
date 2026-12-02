@@ -51,7 +51,7 @@ dependencies {
         compileOnly("org.lwjgl.lwjgl:lwjgl:2.9.4-nightly-20150209") { transitive = false }
     }
 
-    var mod_version = "v1.1.0"
+    var mod_version = "v1.1.2"
     if (project.hasProperty('ae2sDevJar')) {
         compileOnly files(project.property('ae2sDevJar'))
     } else {
