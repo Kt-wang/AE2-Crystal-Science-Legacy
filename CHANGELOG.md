@@ -6,6 +6,7 @@
 
 ### 修复
 
+- 粉碎机配方 ID 改用「配方文件名」而非产物物品名：`ender_dust_from_pearl` / `ender_dust_from_quartz` 产物同为 `ae2:ender_dust`，读档后会串到错误配方、白丢一次进度。
 - 补上源码就有的「谐振样板 → 空白样板」拆解配方（指南承诺的「清空标记/重置」此前没有配方，玩家无法一次性重置）。
 - `EnderInterfaceLogic.readFromNBT` 读档不再跳过范围夹取：0 / 负数 / 超大值会被夹到 1–9，避免吸收范围异常 AABB。
 - 末影发射器自动范围与纯水晶发电量现在真正读取 `AE2CrystalScience.cfg` 的两个配置项。

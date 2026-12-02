@@ -9,6 +9,7 @@ import ae2csl.Tags;
 
 import com.google.gson.*;
 import net.minecraft.item.Item;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.crafting.JsonContext;
 import net.minecraftforge.oredict.OreDictionary;
 
@@ -164,6 +165,11 @@ public class AE2CSRecipeRegistry {
                     continue;
                 }
                 Object recipe = parseRecipe(type, json, ctx);
+                if (recipe instanceof ae2csl.recipe.crystal_pulverizer.CrystalPulverizerRecipe pulverizer) {
+                    // 用「配方类型 + 文件名」做稳定 ID：产物相同的多个配方（如 ender_dust_from_pearl /
+                    // ender_dust_from_quartz）不会互相覆盖，存档里的进度也不会串味。
+                    pulverizer.setRecipeId(new ResourceLocation(Tags.MOD_ID, type + "/" + name));
+                }
                 if (recipe != null) list.add(recipe);
             } catch (Exception e) {
                 AE2CrystalScienceLegacy.LOGGER.warn("Skipping recipe {}: {}", path, e.getMessage());

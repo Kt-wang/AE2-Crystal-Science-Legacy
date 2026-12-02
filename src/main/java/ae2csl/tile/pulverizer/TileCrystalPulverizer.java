@@ -148,7 +148,14 @@ public class TileCrystalPulverizer extends AENetworkedPoweredTile implements IIn
             if (r != null && id.equals(getRecipeId(r))) return r;
         return null;
     }
-    private static ResourceLocation getRecipeId(CrystalPulverizerRecipe r) { return r.getResult().getItem().getRegistryName(); }
+    private static ResourceLocation getRecipeId(CrystalPulverizerRecipe r) {
+        ResourceLocation id = r.getRecipeId();
+        if (id != null) {
+            return id;
+        }
+        // 旧配方（没有加载期 ID）回退到产物名；同产物冲突时由 matches() 校验兜底
+        return r.getResult().getItem().getRegistryName();
+    }
 
     public int getClientProgressPct() { return clientProgressPct; }
     public int getClientEnergyPct() { return clientEnergyPct; }
