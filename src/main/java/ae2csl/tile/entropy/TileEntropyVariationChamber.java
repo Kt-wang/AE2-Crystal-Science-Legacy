@@ -106,17 +106,21 @@ public class TileEntropyVariationChamber extends AENetworkedPoweredTile implemen
         FluidStack outFluid2 = outputTank.getFluid();
         syncOutputFluidAmount = outFluid2 == null ? 0 : outFluid2.amount;
 
-        // Resolve input block state: block item first, then input tank fluid
+        // Resolve input block state: block item first, then input tank fluid. EntropyRecipe.Input.matches()
+        // only compares the fluid *type*, so an under-filled tank (pipes/containers can insert 1 mB) would
+        // otherwise craft a whole block: require a full bucket before the fluid counts as an input.
         ItemStack inputItem = inventory.get(0);
         IBlockState blockState = getBlockStateFromItem(inputItem);
         boolean fromItem = blockState != null;
+        FluidStack tankFluid = inputTank.getFluid();
+        FluidStack inputFluid = tankFluid != null && tankFluid.amount >= Fluid.BUCKET_VOLUME ? tankFluid : null;
         if (blockState == null) {
-            blockState = getBlockStateFromFluid(inputTank.getFluid());
+            blockState = getBlockStateFromFluid(inputFluid);
         }
 
-        EntropyRecipe recipe = blockState == null ? null : findRecipe(mode, blockState, inputTank.getFluid());
+        EntropyRecipe recipe = blockState == null ? null : findRecipe(mode, blockState, inputFluid);
         ItemStack outItem = recipe == null ? ItemStack.EMPTY : getOutputItem(recipe, blockState);
-        FluidStack outFluid = recipe == null ? null : getOutputFluid(recipe, blockState, inputTank.getFluid());
+        FluidStack outFluid = recipe == null ? null : getOutputFluid(recipe, blockState, inputFluid);
 
         boolean hasOutput = !outItem.isEmpty() || outFluid != null;
         if (blockState == null || recipe == null || !hasOutput) { recipeProgress = 0; return; }
@@ -149,6 +153,12 @@ public class TileEntropyVariationChamber extends AENetworkedPoweredTile implemen
                 inputItem.shrink(1);
                 if (inputItem.isEmpty()) inventory.set(0, ItemStack.EMPTY);
             } else {
+                // Never trust the earlier match: verify a whole bucket can actually be taken.
+                FluidStack pending = inputTank.drain(Fluid.BUCKET_VOLUME, false);
+                if (pending == null || pending.amount < Fluid.BUCKET_VOLUME) {
+                    recipeProgress = RECIPE_ENERGY_COST; // hold at full progress until refilled
+                    return;
+                }
                 inputTank.drain(Fluid.BUCKET_VOLUME, true);
             }
             // Produce output
