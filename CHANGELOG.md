@@ -2,6 +2,14 @@
 
 本项目的版本号与 `gradle.properties` 中的 `mod_version` 保持一致，遵循语义化版本。
 
+## [未发布]
+
+### 修复
+
+- 谐振样板供应器的默认目标「拆了再放就丢」：`ResonatingProviderDefaults` 写入用 `KEY_RESONATING_PROVIDER_DEFAULTS`，
+  读取却用了 `AE2CSDataComponents.getSideConfig()`（`KEY_SIDE_CONFIG`），物品形态永远读不到数据。
+  统一为同一个键（兼容旧的 `defaults` 子标签），顺带修复 `ResonatingLinkerItem.hasStoredTargets()` 永远返回 false。
+
 ## [1.0.4] - 2026-11-08
 
 ### 新增
