@@ -48,7 +48,10 @@ public class TileEnderEmitter extends AENetworkedTileBase
         implements IConfigurableObject, ICustomRenderBounding,
                    CustomChannelProviderHost, BroadcastReceiverHost {
 
-    public static final int AUTO_AREA_FACTOR = 2;
+    /** 自动搜索半径（对齐源码 autoAreaFactor = 配置项 enderEmitterAutoAreaFactor） */
+    public static int autoAreaFactor() {
+        return Math.max(1, ae2csl.AE2CSConfig.enderEmitterAutoAreaFactor);
+    }
 
     /**
      * 以全局区块坐标为索引的发信器位置表，每个区块 key 对应周围 3x3 区块范围内所有发信器
@@ -57,7 +60,7 @@ public class TileEnderEmitter extends AENetworkedTileBase
 
     private static MinecraftServer boundServer = null;
 
-    public static int maxLinkDistance() { return 16 * AUTO_AREA_FACTOR; }
+    public static int maxLinkDistance() { return 16 * autoAreaFactor(); }
 
     private boolean autoMode = false; // 默认关闭自动连接，需玩家在 GUI 中手动开启或用末影连接器手动链接
     private boolean allowAutoLinkCableLike = false;
@@ -367,7 +370,7 @@ public class TileEnderEmitter extends AENetworkedTileBase
     public static boolean addPosToEmitter(TileEnderEmitter emitter, BlockPos pos, boolean byManual, boolean forceAuto) {
         if (emitter.getPos().equals(pos)) return false;
 
-        // 对齐 1.21.1 源码：手动链接使用 maxLinkDistance()（16×AUTO_AREA_FACTOR=32），
+        // 对齐 1.21.1 源码：手动链接使用 maxLinkDistance()（16 × autoAreaFactor，默认 32），
         // 不受 GUI 设定的 linkDistance 限制（linkDistance 仅约束自动链接）。
         boolean valid = byManual && closerThanChebyshev(emitter.getPos(), pos, maxLinkDistance());
 
@@ -453,8 +456,8 @@ public class TileEnderEmitter extends AENetworkedTileBase
         World level = emitter.world;
         if (level == null) return;
         int centerX = emitter.pos.getX() >> 4, centerZ = emitter.pos.getZ() >> 4;
-        for (int ox = -AUTO_AREA_FACTOR; ox <= AUTO_AREA_FACTOR; ox++) {
-            for (int oz = -AUTO_AREA_FACTOR; oz <= AUTO_AREA_FACTOR; oz++) {
+        for (int ox = -autoAreaFactor(); ox <= autoAreaFactor(); ox++) {
+            for (int oz = -autoAreaFactor(); oz <= autoAreaFactor(); oz++) {
                 Chunk chunk = level.getChunkProvider().getLoadedChunk(centerX + ox, centerZ + oz);
                 if (chunk == null) continue;
                 for (TileEntity be : chunk.getTileEntityMap().values()) {
@@ -500,8 +503,8 @@ public class TileEnderEmitter extends AENetworkedTileBase
         ensureBound(server);
         ChunkPos center = new ChunkPos(pos);
         int dim = world.provider.getDimension();
-        for (int ox = -AUTO_AREA_FACTOR; ox <= AUTO_AREA_FACTOR; ox++) {
-            for (int oz = -AUTO_AREA_FACTOR; oz <= AUTO_AREA_FACTOR; oz++) {
+        for (int ox = -autoAreaFactor(); ox <= autoAreaFactor(); ox++) {
+            for (int oz = -autoAreaFactor(); oz <= autoAreaFactor(); oz++) {
                 EMITTER_CHUNK_POSITIONS
                         .computeIfAbsent(new GlobalChunkPos(dim, center.x + ox, center.z + oz), k -> new HashSet<>())
                         .add(pos);
@@ -513,8 +516,8 @@ public class TileEnderEmitter extends AENetworkedTileBase
         if (w == null || w.isRemote) return;
         ChunkPos center = new ChunkPos(p);
         int dim = w.provider.getDimension();
-        for (int ox = -AUTO_AREA_FACTOR; ox <= AUTO_AREA_FACTOR; ox++) {
-            for (int oz = -AUTO_AREA_FACTOR; oz <= AUTO_AREA_FACTOR; oz++) {
+        for (int ox = -autoAreaFactor(); ox <= autoAreaFactor(); ox++) {
+            for (int oz = -autoAreaFactor(); oz <= autoAreaFactor(); oz++) {
                 GlobalChunkPos key = new GlobalChunkPos(dim, center.x + ox, center.z + oz);
                 Set<BlockPos> set = EMITTER_CHUNK_POSITIONS.get(key);
                 if (set != null) {

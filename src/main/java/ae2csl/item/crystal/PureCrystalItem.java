@@ -49,7 +49,12 @@ public class PureCrystalItem extends Item {
         if (stack.hasTagCompound() && stack.getTagCompound().hasKey(NBT_ENERGY_PER_TICK)) {
             return stack.getTagCompound().getDouble(NBT_ENERGY_PER_TICK);
         }
-        return energyPerTick;
+        return energyPerTick * burnMultiplier();
+    }
+
+    /** 对齐源码：构造时的基础能量值乘以全局倍率（配置项 pureCrystalBurnMultiplier） */
+    private static double burnMultiplier() {
+        return Math.max(0.01D, ae2csl.AE2CSConfig.pureCrystalBurnMultiplier);
     }
 
     public void setEnergyPerTick(ItemStack stack, double energy) {
