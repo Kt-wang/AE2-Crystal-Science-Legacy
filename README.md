@@ -20,7 +20,7 @@
 | 版本 | **1.0.5** |
 | Minecraft | 1.12.2 |
 | 加载器 | Cleanroom Loader **0.4.0 正式版** |
-| 前置 | AE2-Supergiant **1.1.0**（实际验收版本） |
+| 前置 | AE2-Supergiant **1.1.2**（实际验收版本） |
 | 可选 | JEI 4.35.1、CraftTweaker 4.1.20.716 |
 | Mod ID | `ae2csl` |
 | 包名 | `ae2csl.*` |
@@ -53,8 +53,8 @@
 
 Unimined 的 Access Transformer 构建工具还需要 JDK 8；Gradle 可通过 Foojay 自动获取，
 也可用 `-Porg.gradle.java.installations.paths=/path/to/jdk8,/path/to/jdk25` 指定本地工具链。
-若已有 AE2S 官方 1.1.0 `-dev.jar`，可用
-`-Pae2sDevJar=/path/to/AppliedEnergistics2-Supergiant-1.1.0-dev.jar` 替代 JitPack 编译依赖。
+若已有 AE2S 官方 1.1.2 `-dev.jar`，可用
+`-Pae2sDevJar=/path/to/AppliedEnergistics2-Supergiant-1.1.2-dev.jar` 替代 JitPack 编译依赖。
 
 ## 更新记录
 
