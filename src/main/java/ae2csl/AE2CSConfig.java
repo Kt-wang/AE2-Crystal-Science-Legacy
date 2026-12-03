@@ -10,8 +10,9 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 public class AE2CSConfig {
 
     @Config.Name("Ender Emitter Auto Area Factor")
-    @Config.Comment("Controls auto-link search area. Final area = 16 * value.")
-    @Config.RangeInt(min = 1, max = 100)
+    @Config.Comment("Controls auto-link search area, in chunks. Final block radius = 16 * value. Keep this small: "
+        + "the emitter registers one index entry per chunk in the square, so 16 already means 33x33 = 1089 chunks.")
+    @Config.RangeInt(min = 1, max = 16)
     public static int enderEmitterAutoAreaFactor = 2;
 
     @Config.Name("Resonating Drive Cell Count")
