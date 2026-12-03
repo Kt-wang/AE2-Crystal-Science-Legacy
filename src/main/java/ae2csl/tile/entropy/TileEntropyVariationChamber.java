@@ -148,18 +148,25 @@ public class TileEntropyVariationChamber extends AENetworkedPoweredTile implemen
             if (outFluid != null && outputTank.fill(outFluid, false) != outFluid.amount) {
                 recipeProgress = RECIPE_ENERGY_COST; return;
             }
-            // Consume input
-            if (fromItem) {
-                inputItem.shrink(1);
-                if (inputItem.isEmpty()) inventory.set(0, ItemStack.EMPTY);
-            } else {
-                // Never trust the earlier match: verify a whole bucket can actually be taken.
-                FluidStack pending = inputTank.drain(Fluid.BUCKET_VOLUME, false);
-                if (pending == null || pending.amount < Fluid.BUCKET_VOLUME) {
+            // Consume the item input, plus any fluid the recipe explicitly requires. Stock AE2 recipes
+            // take either a block (mapped from the tank fluid) or a fluid, so the classic behaviour is
+            // preserved: an item input consumes one item, a tank-mapped input consumes one bucket.
+            // A custom/CraftTweaker recipe that lists both a block and a fluid consumes both.
+            boolean needsFluidInput = inputFluid != null && !recipe.matches(mode, blockState, null);
+            int buckets = (fromItem ? 0 : 1) + (needsFluidInput ? 1 : 0);
+            if (buckets > 0) {
+                // Never trust the earlier match: verify the buckets can actually be taken.
+                int required = Fluid.BUCKET_VOLUME * buckets;
+                FluidStack pending = inputTank.drain(required, false);
+                if (pending == null || pending.amount < required) {
                     recipeProgress = RECIPE_ENERGY_COST; // hold at full progress until refilled
                     return;
                 }
-                inputTank.drain(Fluid.BUCKET_VOLUME, true);
+                inputTank.drain(required, true);
+            }
+            if (fromItem) {
+                inputItem.shrink(1);
+                if (inputItem.isEmpty()) inventory.set(0, ItemStack.EMPTY);
             }
             // Produce output
             if (!outItem.isEmpty()) {
