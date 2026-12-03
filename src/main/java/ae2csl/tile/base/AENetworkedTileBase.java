@@ -56,6 +56,23 @@ public abstract class AENetworkedTileBase extends TileEntity implements ITickabl
     @Override public void invalidate() { super.invalidate(); destroyMainNode(); }
 
     /**
+     * 恢复 1.12.2 原版语义：只有＂换方块＂时才重建 TE。
+     *
+     * <p>Cleanroom 把默认实现改成了
+     * {@code isVanilla ? (oldState.getBlock() != newState.getBlock()) : oldState != newState}，
+     * 而 {@code isVanilla} 只看类名是不是 {@code net.minecraft.*}。我们这种 mod TE 于是变成了
+     * ＂只要方块状态对象变了就移除 TE＂——机器写入 ACTIVE 切模型的那一瞬间会把自己的 TE 删除：
+     * 库存/进度清零、{@code invalidate()} 顺带 destroy 了 ME 节点，
+     * 打开着的容器还会被 {@code AEBaseContainer} 判成失效、此后不再同步槽位。
+     * 覆写回原版语义，写 ACTIVE 就安全了。
+     */
+    @Override
+    public boolean shouldRefresh(net.minecraft.world.World world, net.minecraft.util.math.BlockPos pos,
+                                 net.minecraft.block.state.IBlockState oldState, net.minecraft.block.state.IBlockState newState) {
+        return oldState.getBlock() != newState.getBlock();
+    }
+
+    /**
      * Destroy and drop the main node so a later {@link #onLoad()} can recreate a fresh node.
      * AE2's {@code ManagedGridNode} can only be {@code create()}d once; {@code destroy()} nulls
      * the inner node but leaves the init data cleared, so reusing the same instance would throw

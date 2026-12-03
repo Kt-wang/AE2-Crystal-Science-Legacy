@@ -120,13 +120,9 @@ public class TileCrystalAggregator extends AENetworkedPoweredTile implements IIn
         if (newActive != isActive) { isActive = newActive; notifyBlockUpdate(); }
     }
 
-    
     private void notifyBlockUpdate() {
-        World w = getWorld(); BlockPos p = getPos();
-        if (w == null || w.isRemote) return;
-        // ACTIVE drives the model swap, so write it into the world instead of notifying with s -> s.
-        IBlockState s = w.getBlockState(p);
-        w.setBlockState(p, s.withProperty(ae2csl.block.aggregator.CrystalAggregatorBlock.ACTIVE, isActive), 3);
+        ae2csl.util.MachineActiveState.write(getWorld(), getPos(), this,
+            ae2csl.block.aggregator.CrystalAggregatorBlock.ACTIVE, isActive);
     }
 
     public int getRecipeProgress() { return recipeProgress; }
@@ -187,7 +183,13 @@ public class TileCrystalAggregator extends AENetworkedPoweredTile implements IIn
     @Override public ItemStack getStackInSlot(int i) { return i >= 0 && i < SLOTS ? inventory.get(i) : ItemStack.EMPTY; }
     @Override public ItemStack decrStackSize(int i, int c) { ItemStack s = ItemStackHelper.getAndSplit(inventory, i, c); if (!s.isEmpty()) markDirty(); return s; }
     @Override public ItemStack removeStackFromSlot(int i) { ItemStack s = ItemStackHelper.getAndRemove(inventory, i); markDirty(); return s; }
-    @Override public void setInventorySlotContents(int i, ItemStack s) { if (i >= 0 && i < SLOTS) { inventory.set(i, s); if (s.getCount() > 64) s.setCount(64); markDirty(); } }
+    @Override public void setInventorySlotContents(int i, ItemStack s) {
+        if (i >= 0 && i < SLOTS) {
+            inventory.set(i, s);
+            if (s.getCount() > 64) s.setCount(64);
+            markDirty();
+        }
+    }
     @Override public int getInventoryStackLimit() { return 64; }
     @Override public boolean isUsableByPlayer(EntityPlayer p) { return world.getTileEntity(pos) == this && p.getDistanceSq(pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5) <= 64; }
     @Override public void openInventory(EntityPlayer p) {}

@@ -141,11 +141,7 @@ public class TileQuartzGrindstone extends AENetworkedPoweredTile implements IInv
     }
 
     private void notifyBlockUpdate() {
-        World w = getWorld(); BlockPos p = getPos();
-        if (w == null || w.isRemote) return;
-        // ACTIVE drives the model swap, so write it into the world instead of notifying with s -> s.
-        IBlockState s = w.getBlockState(p);
-        w.setBlockState(p, s.withProperty(ae2csl.block.grindstone.QuartzGrindstoneBlock.ACTIVE, isActive), 3);
+        ae2csl.util.MachineActiveState.write(getWorld(), getPos(), this, ae2csl.block.grindstone.QuartzGrindstoneBlock.ACTIVE, isActive);
     }
 
     public int getRecipeProgress() { return recipeProgress; }

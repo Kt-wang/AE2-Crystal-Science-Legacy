@@ -109,11 +109,7 @@ public class TileCircuitEtcher extends AENetworkedPoweredTile implements IInvent
 
     
     private void notifyBlockUpdate() {
-        World w = getWorld(); BlockPos p = getPos();
-        if (w == null || w.isRemote) return;
-        // ACTIVE drives the model swap, so write it into the world instead of only notifying.
-        IBlockState state = w.getBlockState(p);
-        w.setBlockState(p, state.withProperty(ae2csl.block.etcher.CircuitEtcherBlock.ACTIVE, isActive), 3);
+        ae2csl.util.MachineActiveState.write(getWorld(), getPos(), this, ae2csl.block.etcher.CircuitEtcherBlock.ACTIVE, isActive);
     }
 
     /** 已支付能量（AE），完成条件为 >= 活动配方总能耗 */

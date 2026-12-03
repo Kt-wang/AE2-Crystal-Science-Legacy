@@ -109,12 +109,7 @@ public class TileCrystalVibrationChamber extends AENetworkedPoweredTile implemen
     }
 
     private void notifyBlockUpdate() {
-        World w = getWorld(); BlockPos p = getPos();
-        if (w == null || w.isRemote) return;
-        // The ACTIVE property picks the "running" model/overlay, so it has to be written into the world;
-        // notifyBlockUpdate() with identical old/new states never reaches the client model.
-        IBlockState s = w.getBlockState(p);
-        w.setBlockState(p, s.withProperty(ae2csl.block.vibration.CrystalVibrationChamberBlock.ACTIVE, isActive), 3);
+        ae2csl.util.MachineActiveState.write(getWorld(), getPos(), this, ae2csl.block.vibration.CrystalVibrationChamberBlock.ACTIVE, isActive);
     }
 
     public int getRemainingBurnTime() { return remainingBurnTime; }

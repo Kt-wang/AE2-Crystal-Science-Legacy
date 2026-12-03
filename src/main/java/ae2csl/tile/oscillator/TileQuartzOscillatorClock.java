@@ -84,7 +84,7 @@ public class TileQuartzOscillatorClock extends AENetworkedTile
             return;
         }
 
-        world.setBlockState(pos, state.withProperty(QuartzOscillatorClockBlock.ACTIVE, active), 3);
+        ae2csl.util.MachineActiveState.write(world, pos, this, QuartzOscillatorClockBlock.ACTIVE, active);
 
         BlockPos p = getPos();
         Block block = state.getBlock();

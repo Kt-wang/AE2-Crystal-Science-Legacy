@@ -113,9 +113,7 @@ public class TileEnderBroadcaster extends AENetworkedTileBase
         IBlockState s = w.getBlockState(p);
         // Keep the TE sync request, but also write the ACTIVE bit the block model keys off.
         IBlockState updated = s.withProperty(ae2csl.block.ender.EnderBroadcasterBlock.ACTIVE, activeForClient);
-        if (updated != s) {
-            w.setBlockState(p, updated, 3);
-        }
+        ae2csl.util.MachineActiveState.write(w, p, this, ae2csl.block.ender.EnderBroadcasterBlock.ACTIVE, activeForClient);
         w.notifyBlockUpdate(p, s, updated, 3);
     }
 
