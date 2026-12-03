@@ -122,7 +122,10 @@ public class TileCrystalGrowthChamber extends AENetworkedPoweredTile implements 
 
     private void notifyBlockUpdate() {
         World w = getWorld(); BlockPos p = getPos();
-        if (w != null && !w.isRemote) { IBlockState s = w.getBlockState(p); w.notifyBlockUpdate(p, s, s, 3); }
+        if (w == null || w.isRemote) return;
+        // ACTIVE drives the model swap, so write it into the world instead of notifying with s -> s.
+        IBlockState s = w.getBlockState(p);
+        w.setBlockState(p, s.withProperty(ae2csl.block.crystal.CrystalGrowthChamberBlock.ACTIVE, isActive), 3);
     }
 
     public boolean isActive() { return isActive; }

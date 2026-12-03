@@ -140,7 +140,13 @@ public class TileCrystalPulverizer extends AENetworkedPoweredTile implements IIn
     }
 
     private void checkActive(boolean a) { if (a != isActive) { isActive = a; notifyBlockUpdate(); } }
-    private void notifyBlockUpdate() { World w = getWorld(); BlockPos p = getPos(); if (w != null && !w.isRemote) { IBlockState s = w.getBlockState(p); w.notifyBlockUpdate(p, s, s, 3); } }
+    private void notifyBlockUpdate() {
+        World w = getWorld(); BlockPos p = getPos();
+        if (w == null || w.isRemote) return;
+        // ACTIVE drives the model swap, so write it into the world instead of notifying with s -> s.
+        IBlockState s = w.getBlockState(p);
+        w.setBlockState(p, s.withProperty(ae2csl.block.pulverizer.CrystalPulverizerBlock.ACTIVE, isActive), 3);
+    }
 
     @Nullable private CrystalPulverizerRecipe findRecipeById(@Nullable ResourceLocation id) {
         if (id == null) return null;

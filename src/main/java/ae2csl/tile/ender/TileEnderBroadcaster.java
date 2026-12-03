@@ -109,7 +109,14 @@ public class TileEnderBroadcaster extends AENetworkedTileBase
 
     private void markForClientUpdate() {
         World w = getWorld(); BlockPos p = getPos();
-        if (w != null && !w.isRemote) { IBlockState s = w.getBlockState(p); w.notifyBlockUpdate(p, s, s, 3); }
+        if (w == null || w.isRemote) return;
+        IBlockState s = w.getBlockState(p);
+        // Keep the TE sync request, but also write the ACTIVE bit the block model keys off.
+        IBlockState updated = s.withProperty(ae2csl.block.ender.EnderBroadcasterBlock.ACTIVE, activeForClient);
+        if (updated != s) {
+            w.setBlockState(p, updated, 3);
+        }
+        w.notifyBlockUpdate(p, s, updated, 3);
     }
 
     // ---- Getters ----
