@@ -114,6 +114,31 @@ public class RegistryHandler {
 
         // ---- Smelting recipes ----
         registerSmeltingRecipes();
+
+        // ---- Tool repair materials (needs the crystal items registered first) ----
+        registerToolRepairItems();
+    }
+
+    /**
+     * Wires the anvil repair material for each crystal tool tier. The materials are created while the
+     * tool items are registered, which is before the purified crystals exist, so Forge's repair stack
+     * could not be set at that point; without it ItemTool.getIsRepairable() always falls through to
+     * Item.getIsRepairable(), i.e. the tools could not be repaired at all.
+     */
+    private static void registerToolRepairItems() {
+        setRepairItem(ae2csl.item.tools.AE2CSToolType.METEOR, "purified_meteor_crystal");
+        setRepairItem(ae2csl.item.tools.AE2CSToolType.ENDER, "purified_ender_quartz");
+        setRepairItem(ae2csl.item.tools.AE2CSToolType.RESONATING, "purified_resonating_crystal");
+    }
+
+    private static void setRepairItem(ae2csl.item.tools.AE2CSToolType type, String itemName) {
+        Item item = Item.getByNameOrId(Tags.MOD_ID + ":" + itemName);
+        if (item == null) {
+            AE2CrystalScienceLegacy.LOGGER.warn("Cannot wire the repair item for {}: missing {}:{}",
+                type.getName(), Tags.MOD_ID, itemName);
+            return;
+        }
+        type.getToolMaterial().setRepairItem(new ItemStack(item));
     }
 
     private static void registerProjectOreCategories() {

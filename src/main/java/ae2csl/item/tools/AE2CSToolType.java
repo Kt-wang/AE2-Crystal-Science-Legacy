@@ -54,6 +54,7 @@ public enum AE2CSToolType {
      * Actual crystal item reference is wired via the init system.
      */
     public ItemStack getRepairItemStack() {
-        return ItemStack.EMPTY; // Will be wired when crystal items are fully registered
+        // Wired by RegistryHandler.init() once the purified crystals are registered.
+        return toolMaterial.getRepairItemStack();
     }
 }
