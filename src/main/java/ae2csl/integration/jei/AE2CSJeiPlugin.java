@@ -100,7 +100,9 @@ public class AE2CSJeiPlugin implements IModPlugin {
             UID_PULVERIZER);
         registry.addRecipeClickArea(GuiQuartzGrindstone.class, 79, 64, 18, 6,
             UID_PULVERIZER);
-        registry.addRecipeClickArea(GuiCrystalVibrationChamber.class, 62, 36, 33, 18,
+        // 燃烧进度条（81,21 14×14）才是和配方相关的区域：原来框在 (62,36,33×18)，
+        // 正好压住燃料槽 (80,37)，悬停槽位会同时弹出「显示配方」和物品提示。
+        registry.addRecipeClickArea(GuiCrystalVibrationChamber.class, 81, 21, 14, 14,
             UID_VIBRATION);
         registry.addRecipeClickArea(GuiEntropyVariationChamber.class, 75, 43, 16, 15,
             UID_ENTROPY);
