@@ -4,6 +4,7 @@ import ae2.api.features.GridLinkables;
 import ae2.api.upgrades.Upgrades;
 import ae2csl.api.ids.AE2CSConstants;
 import ae2csl.init.AE2CSBlocks;
+import ae2csl.init.AE2CSEnchantments;
 import ae2csl.item.tools.ToolLinkableHandler;
 
 import net.minecraft.item.Item;
@@ -51,9 +52,14 @@ public class AEPlugin {
     }
 
     public static void onCommonSetup() {
-        // Grid linkable: register all tools as linkable
+        // Grid linkable: AE2's wireless access point resolves the handler per item, so every tool that
+        // can ever be linkable must be registered -- not just the LinkableTool ones, otherwise a tool
+        // carrying the Ender Link enchantment cannot even be placed into the access point's slot.
         for (Item item : Item.REGISTRY) {
-            if (item instanceof ae2csl.item.tools.LinkableTool && GridLinkables.get(item) == null) {
+            if (item == null || GridLinkables.get(item) != null) {
+                continue;
+            }
+            if (item instanceof ae2csl.item.tools.LinkableTool || AE2CSEnchantments.isTool(item)) {
                 GridLinkables.register(item, ToolLinkableHandler.INSTANCE);
             }
         }

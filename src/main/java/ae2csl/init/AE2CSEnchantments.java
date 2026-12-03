@@ -61,8 +61,10 @@ public final class AE2CSEnchantments {
      * swords and hoes extend Item directly, so they need their own checks.
      */
     public static boolean isTool(ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        Item item = stack.getItem();
+        return !stack.isEmpty() && isTool(stack.getItem());
+    }
+
+    public static boolean isTool(Item item) {
         return item instanceof ItemTool || item instanceof ItemSword || item instanceof ItemHoe;
     }
 
