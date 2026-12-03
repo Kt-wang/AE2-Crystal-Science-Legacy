@@ -116,6 +116,7 @@ public class EnderEmitterActionPacket implements IMessage {
         }
 
         private static void handle(EntityPlayerMP player, EnderEmitterActionPacket msg) {
+            if (!ae2csl.util.ServerUtil.isWithinReach(player, msg.pos)) return;
             TileEntity te = player.world.getTileEntity(msg.pos);
             TileEnderEmitter tile = te instanceof TileEnderEmitter ? (TileEnderEmitter) te : null;
 

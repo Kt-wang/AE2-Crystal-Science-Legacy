@@ -75,6 +75,7 @@ public class EnderBroadcasterActionPacket implements IMessage {
         }
 
         private static void handle(EntityPlayerMP player, EnderBroadcasterActionPacket msg) {
+            if (!ae2csl.util.ServerUtil.isWithinReach(player, msg.pos)) return;
             TileEntity te = player.world.getTileEntity(msg.pos);
             TileEnderBroadcaster tile = te instanceof TileEnderBroadcaster ? (TileEnderBroadcaster) te : null;
 

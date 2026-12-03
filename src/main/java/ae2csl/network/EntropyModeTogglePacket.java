@@ -33,6 +33,7 @@ public class EntropyModeTogglePacket implements IMessage {
         public IMessage onMessage(EntropyModeTogglePacket msg, MessageContext ctx) {
             EntityPlayerMP player = ctx.getServerHandler().player;
             ((WorldServer) player.world).addScheduledTask(() -> {
+                if (!ae2csl.util.ServerUtil.isWithinReach(player, msg.pos)) return;
                 TileEntity te = player.world.getTileEntity(msg.pos);
                 if (te instanceof TileEntropyVariationChamber) {
                     ((TileEntropyVariationChamber) te).toggleMode();
