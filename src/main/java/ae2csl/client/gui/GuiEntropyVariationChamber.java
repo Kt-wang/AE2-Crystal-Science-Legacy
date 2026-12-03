@@ -78,17 +78,21 @@ public class GuiEntropyVariationChamber extends GuiContainer implements IUpgrade
         // Upgrade panel (ME Interface style, right edge)
         AE2CSUpgradePanel.draw(guiLeft, guiTop, xSize, ((ae2csl.container.ContainerEntropyVariationChamber) this.inventorySlots).getUpgradeSlots());
 
+        // The upgrade panel binds the slot-icon sheet, so the bars below would sample from it
+        // (grey mush) unless the background is rebound here.
+        this.mc.getTextureManager().bindTexture(BG);
+
         // Progress bar（进度按能量累积，同步百分比 0-100）
         int progress = tile.getClientProgressPct();
         if (progress > 0) {
-            int w = progress * 16 / 100;
+            int w = Math.max(1, progress * 16 / 100);
             drawTexturedModalRect(guiLeft + 75, guiTop + 43, 179, 18, w, 15);
         }
 
         // Energy bar (percentage, 0-100)
         int energyPct = tile.getField(1);
         if (energyPct > 0) {
-            int h = (int)(energyPct / 100.0 * 18);
+            int h = Math.max(1, Math.min(18, energyPct * 18 / 100));
             drawTexturedModalRect(guiLeft + 135, guiTop + 40 + (18 - h), 176, 34, 6, h);
         }
 

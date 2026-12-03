@@ -52,6 +52,10 @@ public class GuiCrystalVibrationChamber extends GuiContainer implements IUpgrade
         // Upgrade panel (ME Interface style, right edge)
         AE2CSUpgradePanel.draw(guiLeft, guiTop, xSize, ((ae2csl.container.ContainerCrystalVibrationChamber) this.inventorySlots).getUpgradeSlots());
 
+        // The upgrade panel binds the slot-icon sheet, so the bars below would sample from it
+        // (grey mush) unless the background is rebound here.
+        this.mc.getTextureManager().bindTexture(BG);
+
         // Burn progress bar (remaining fuel), 14x14 at (81, 21), bottom-to-top
         int burn = tile.getField(0);
         int maxBurn = tile.getField(2);
