@@ -21,8 +21,8 @@ public class ResonatingAxeItem extends ItemAxe implements LinkableTool, Intrinsi
 
     public ResonatingAxeItem() {
         // ItemAxe's damage/speed arguments are the final attribute values, not bonuses:
-        // 10.0 damage (top of the three sets) and -1.0 attack speed (3.0 swings/s, handier than any axe).
-        super(AE2CSToolType.RESONATING.getToolMaterial(), 10.0F, -1.0F);
+        // 15.0 damage shows as 16 in-game (+1 player base) and -1.0 attack speed is 3.0 swings/s.
+        super(AE2CSToolType.RESONATING.getToolMaterial(), 15.0F, -1.0F);
         setTranslationKey("resonating_axe");
     }
 

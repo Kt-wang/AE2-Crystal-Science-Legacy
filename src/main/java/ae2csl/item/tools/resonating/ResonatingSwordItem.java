@@ -29,14 +29,17 @@ public class ResonatingSwordItem extends ItemSword implements LinkableTool, Intr
     }
 
     /**
-     * ItemSword hardcodes its attack speed at -2.4, so the resonating sword has to replace the
-     * modifier to swing at the same 3.0/s cadence as the resonating axe (-1.0 -> 4.0 - 1.0).
-     * Damage stays material-driven (3.0 + 3.0), i.e. the vanilla diamond sword value.
+     * ItemSword hardcodes its damage (3 + material = 6) and attack speed (-2.4), so the resonating
+     * sword replaces both modifiers: 10 damage matches the resonating axe, and -1.0 gives the same
+     * 3.0 swings/s cadence. The sword keeps its sweep attack, the axe does not.
      */
     @Override
     public Multimap<String, AttributeModifier> getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack) {
         Multimap<String, AttributeModifier> modifiers = super.getAttributeModifiers(slot, stack);
         if (slot == EntityEquipmentSlot.MAINHAND) {
+            modifiers.removeAll(SharedMonsterAttributes.ATTACK_DAMAGE.getName());
+            modifiers.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(),
+                new AttributeModifier(ATTACK_DAMAGE_MODIFIER, "Weapon modifier", 10.0D, 0));
             modifiers.removeAll(SharedMonsterAttributes.ATTACK_SPEED.getName());
             modifiers.put(SharedMonsterAttributes.ATTACK_SPEED.getName(),
                 new AttributeModifier(ATTACK_SPEED_MODIFIER, "Weapon modifier", -1.0D, 0));
