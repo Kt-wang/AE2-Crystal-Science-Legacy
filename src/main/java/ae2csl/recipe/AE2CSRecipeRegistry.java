@@ -61,11 +61,13 @@ public class AE2CSRecipeRegistry {
         loadFiles("crystal_pulverizer", pulverizerFiles, machineDir("crystal_pulverizer/"), ctx);
 
         // Crystal aggregator recipes: discover every JSON in the directory as well.
+        // Dropped the 1.21-only vanilla results (bell, budding_amethyst, crying_obsidian, heavy_core,
+        // heart_of_the_sea): those items do not exist in 1.12.2, so the entries could only ever be
+        // skipped by validateResultItem().
         String[] aggregatorFallback = {
-            "accumulation_processor", "atomic_disassembler", "bell",
-            "budding_amethyst", "calculation_processor", "certus_quartz_seed",
+            "accumulation_processor", "atomic_disassembler", "calculation_processor", "certus_quartz_seed",
             "charged_certus_quartz_crystal", "chipped_budding_quartz",
-            "complex_link_processor", "concurrent_processor", "crying_obsidian",
+            "complex_link_processor", "concurrent_processor",
             "damaged_budding_quartz", "ember_crystal", "ember_seed",
             "enchanted_book_of_ender_link", "ender_ingot", "ender_interface",
             "ender_linker", "ender_quartz_seed", "end_stone",
@@ -76,7 +78,7 @@ public class AE2CSRecipeRegistry {
             "extended_resonating_pattern_provider", "flawed_budding_quartz",
             "flawless_budding_quartz", "fluix_crystal", "fluix_crystal_seed",
             "fluix_pearl", "glow_ink_sac", "glowstone_dust", "gunpowder",
-            "heart_of_the_sea", "heavy_core", "insulating_resin",
+            "insulating_resin",
             "integrated_interface", "irradiated_seed", "logic_processor",
             "machine_frame_from_entro_ingot", "machine_frame_from_pure_entro_crystal",
             "meka_tool", "meteor_seed", "multidimensional_expansion_processor",
