@@ -1,1 +1,67 @@
-{"variants":{"active=false,powered=false":{"model":"ae2csl:quartz_grindstone"},"active=false,powered=true":{"model":"ae2csl:quartz_grindstone"},"active=true,powered=false":{"model":"ae2csl:quartz_grindstone"},"active=true,powered=true":{"model":"ae2csl:quartz_grindstone"},"inventory":{"model":"ae2csl:quartz_grindstone"}}}
+{
+  "variants": {
+    "active=false,facing=north,powered=false": {
+      "model": "ae2csl:quartz_grindstone"
+    },
+    "active=false,facing=east,powered=false": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 90
+    },
+    "active=false,facing=south,powered=false": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 180
+    },
+    "active=false,facing=west,powered=false": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 270
+    },
+    "active=false,facing=north,powered=true": {
+      "model": "ae2csl:quartz_grindstone"
+    },
+    "active=false,facing=east,powered=true": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 90
+    },
+    "active=false,facing=south,powered=true": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 180
+    },
+    "active=false,facing=west,powered=true": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 270
+    },
+    "active=true,facing=north,powered=false": {
+      "model": "ae2csl:quartz_grindstone"
+    },
+    "active=true,facing=east,powered=false": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 90
+    },
+    "active=true,facing=south,powered=false": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 180
+    },
+    "active=true,facing=west,powered=false": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 270
+    },
+    "active=true,facing=north,powered=true": {
+      "model": "ae2csl:quartz_grindstone"
+    },
+    "active=true,facing=east,powered=true": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 90
+    },
+    "active=true,facing=south,powered=true": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 180
+    },
+    "active=true,facing=west,powered=true": {
+      "model": "ae2csl:quartz_grindstone",
+      "y": 270
+    },
+    "inventory": {
+      "model": "ae2csl:quartz_grindstone"
+    }
+  }
+}

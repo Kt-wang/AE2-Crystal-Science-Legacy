@@ -7,6 +7,8 @@ package ae2csl.block.grindstone;
 import ae2csl.AE2CrystalScienceLegacy;
 import ae2csl.tile.grindstone.TileQuartzGrindstone;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockHorizontal;
+import net.minecraft.block.properties.PropertyDirection;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
 import net.minecraft.block.state.BlockStateContainer;
@@ -26,28 +28,55 @@ import javax.annotation.Nullable;
 public class QuartzGrindstoneBlock extends Block {
 
     public static final PropertyBool ACTIVE = PropertyBool.create("active");
+    public static final PropertyDirection FACING = BlockHorizontal.FACING;
     public static final PropertyBool POWERED = PropertyBool.create("powered");
 
     public QuartzGrindstoneBlock() {
         super(Material.ROCK);
         this.setHardness(2.0F);
         this.setResistance(8.0F);
-        this.setDefaultState(this.blockState.getBaseState().withProperty(ACTIVE, Boolean.FALSE).withProperty(POWERED, Boolean.FALSE));
+        this.setDefaultState(this.blockState.getBaseState().withProperty(ACTIVE, Boolean.FALSE).withProperty(POWERED, Boolean.FALSE).withProperty(FACING, EnumFacing.NORTH));
     }
 
     @Override
     protected BlockStateContainer createBlockState() {
-        return new BlockStateContainer(this, ACTIVE, POWERED);
+        return new BlockStateContainer(this, FACING, ACTIVE, POWERED);
     }
 
     @Override
     public int getMetaFromState(IBlockState state) {
-        return 0;
+        return state.getValue(FACING).getHorizontalIndex()
+                | (state.getValue(ACTIVE) ? 1 : 0)
+                | (state.getValue(POWERED) ? 2 : 0);
     }
 
     @Override
     public IBlockState getStateFromMeta(int meta) {
-        return this.getDefaultState();
+        return this.getDefaultState()
+                .withProperty(FACING, EnumFacing.byHorizontalIndex((meta >> 2) & 3))
+                .withProperty(ACTIVE, (meta & 1) != 0)
+                .withProperty(POWERED, (meta & 2) != 0);
+    }
+    @Override
+    public IBlockState getStateForPlacement(World world, BlockPos pos, EnumFacing facing, float hitX, float hitY, float hitZ,
+                                            int meta, EntityLivingBase placer, EnumHand hand) {
+        // placer 可能为 null（结构块/命令放置），此时保持默认朝向
+        return this.getDefaultState().withProperty(FACING,
+                placer == null ? EnumFacing.NORTH : placer.getHorizontalFacing().getOpposite());
+    }
+
+    @Override
+    public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
+        if (placer != null) {
+            world.setBlockState(pos, state.withProperty(FACING, placer.getHorizontalFacing().getOpposite()), 2);
+        }
+    }
+
+    @Override
+    public boolean rotateBlock(World world, BlockPos pos, EnumFacing axis) {
+        IBlockState state = world.getBlockState(pos);
+        world.setBlockState(pos, state.withProperty(FACING, state.getValue(FACING).rotateY()), 3);
+        return true;
     }
 
     @Override
@@ -74,10 +103,7 @@ public class QuartzGrindstoneBlock extends Block {
         return true;
     }
 
-    @Override
-    public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
-        // Could set custom name here
-    }
+    
 
     /** 破坏时掉落物品栏内容，防止拆机器吞物品 */
     @Override

@@ -9,6 +9,8 @@ import ae2csl.client.gui.GuiHandler;
 
 import ae2csl.tile.aggregator.TileCrystalAggregator;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockHorizontal;
+import net.minecraft.block.properties.PropertyDirection;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
 import net.minecraft.block.state.BlockStateContainer;
@@ -26,16 +28,49 @@ import javax.annotation.Nullable;
 
 public class CrystalAggregatorBlock extends Block {
     public static final PropertyBool ACTIVE = PropertyBool.create("active");
+    public static final PropertyDirection FACING = BlockHorizontal.FACING;
     public static final PropertyBool POWERED = PropertyBool.create("powered");
 
     public CrystalAggregatorBlock() {
         super(Material.IRON);
         this.setHardness(2.5F); this.setResistance(10.0F);
-        this.setDefaultState(this.blockState.getBaseState().withProperty(ACTIVE, false).withProperty(POWERED, false));
+        this.setDefaultState(this.blockState.getBaseState().withProperty(ACTIVE, false).withProperty(POWERED, false).withProperty(FACING, EnumFacing.NORTH));
     }
-    @Override protected BlockStateContainer createBlockState() { return new BlockStateContainer(this, ACTIVE, POWERED); }
-    @Override public int getMetaFromState(IBlockState s) { return 0; }
-    @Override public IBlockState getStateFromMeta(int m) { return getDefaultState(); }
+    @Override protected BlockStateContainer createBlockState() { return new BlockStateContainer(this, FACING, ACTIVE, POWERED); }
+    @Override
+    public int getMetaFromState(IBlockState state) {
+        return state.getValue(FACING).getHorizontalIndex()
+                | (state.getValue(ACTIVE) ? 1 : 0)
+                | (state.getValue(POWERED) ? 2 : 0);
+    }
+    @Override
+    public IBlockState getStateFromMeta(int meta) {
+        return this.getDefaultState()
+                .withProperty(FACING, EnumFacing.byHorizontalIndex((meta >> 2) & 3))
+                .withProperty(ACTIVE, (meta & 1) != 0)
+                .withProperty(POWERED, (meta & 2) != 0);
+    }
+    @Override
+    public IBlockState getStateForPlacement(World world, BlockPos pos, EnumFacing facing, float hitX, float hitY, float hitZ,
+                                            int meta, EntityLivingBase placer, EnumHand hand) {
+        // placer 可能为 null（结构块/命令放置），此时保持默认朝向
+        return this.getDefaultState().withProperty(FACING,
+                placer == null ? EnumFacing.NORTH : placer.getHorizontalFacing().getOpposite());
+    }
+
+    @Override
+    public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
+        if (placer != null) {
+            world.setBlockState(pos, state.withProperty(FACING, placer.getHorizontalFacing().getOpposite()), 2);
+        }
+    }
+
+    @Override
+    public boolean rotateBlock(World world, BlockPos pos, EnumFacing axis) {
+        IBlockState state = world.getBlockState(pos);
+        world.setBlockState(pos, state.withProperty(FACING, state.getValue(FACING).rotateY()), 3);
+        return true;
+    }
     @Override public boolean isFullCube(IBlockState s) { return false; }
     @Override public boolean isOpaqueCube(IBlockState s) { return false; }
     @Override public boolean onBlockActivated(World w, BlockPos p, IBlockState s, EntityPlayer pl, EnumHand h, EnumFacing f, float x, float y, float z) {
@@ -44,7 +79,7 @@ public class CrystalAggregatorBlock extends Block {
         if (t instanceof TileCrystalAggregator) pl.openGui(AE2CrystalScienceLegacy.INSTANCE, GuiHandler.GUI_CRYSTAL_AGGREGATOR, w, p.getX(), p.getY(), p.getZ());
         return true;
     }
-    @Override public void onBlockPlacedBy(World w, BlockPos p, IBlockState s, EntityLivingBase pl, ItemStack st) {}
+    
     /** 破坏时掉落物品栏内容（输入/输出/升级卡），防止拆机器吞物品 */
     @Override public void breakBlock(World world, BlockPos pos, IBlockState state) {
         TileEntity tile = world.getTileEntity(pos);

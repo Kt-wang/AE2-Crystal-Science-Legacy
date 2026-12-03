@@ -1,9 +1,67 @@
 {
   "variants": {
-    "active=false,powered=false": { "model": "ae2csl:crystal_growth_chamber" },
-    "active=false,powered=true":  { "model": "ae2csl:crystal_growth_chamber" },
-    "active=true,powered=false": { "model": "ae2csl:crystal_growth_chamber_active" },
-    "active=true,powered=true":  { "model": "ae2csl:crystal_growth_chamber_active" },
-    "inventory": { "model": "ae2csl:crystal_growth_chamber" }
+    "active=false,facing=north,powered=false": {
+      "model": "ae2csl:crystal_growth_chamber"
+    },
+    "active=false,facing=east,powered=false": {
+      "model": "ae2csl:crystal_growth_chamber",
+      "y": 90
+    },
+    "active=false,facing=south,powered=false": {
+      "model": "ae2csl:crystal_growth_chamber",
+      "y": 180
+    },
+    "active=false,facing=west,powered=false": {
+      "model": "ae2csl:crystal_growth_chamber",
+      "y": 270
+    },
+    "active=false,facing=north,powered=true": {
+      "model": "ae2csl:crystal_growth_chamber"
+    },
+    "active=false,facing=east,powered=true": {
+      "model": "ae2csl:crystal_growth_chamber",
+      "y": 90
+    },
+    "active=false,facing=south,powered=true": {
+      "model": "ae2csl:crystal_growth_chamber",
+      "y": 180
+    },
+    "active=false,facing=west,powered=true": {
+      "model": "ae2csl:crystal_growth_chamber",
+      "y": 270
+    },
+    "active=true,facing=north,powered=false": {
+      "model": "ae2csl:crystal_growth_chamber_active"
+    },
+    "active=true,facing=east,powered=false": {
+      "model": "ae2csl:crystal_growth_chamber_active",
+      "y": 90
+    },
+    "active=true,facing=south,powered=false": {
+      "model": "ae2csl:crystal_growth_chamber_active",
+      "y": 180
+    },
+    "active=true,facing=west,powered=false": {
+      "model": "ae2csl:crystal_growth_chamber_active",
+      "y": 270
+    },
+    "active=true,facing=north,powered=true": {
+      "model": "ae2csl:crystal_growth_chamber_active"
+    },
+    "active=true,facing=east,powered=true": {
+      "model": "ae2csl:crystal_growth_chamber_active",
+      "y": 90
+    },
+    "active=true,facing=south,powered=true": {
+      "model": "ae2csl:crystal_growth_chamber_active",
+      "y": 180
+    },
+    "active=true,facing=west,powered=true": {
+      "model": "ae2csl:crystal_growth_chamber_active",
+      "y": 270
+    },
+    "inventory": {
+      "model": "ae2csl:crystal_growth_chamber"
+    }
   }
 }
