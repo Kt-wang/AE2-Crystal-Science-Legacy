@@ -1,0 +1,1 @@
+{"energyCost":16000,"processTime":160,"result":{"item":"ae2csl:link_crystal_dust","count":8},"inputA":{"type":"forge:ore_dict","ore":"dustSkyStone","count":8},"inputB":{"item":"minecraft:iron_bars","count":16},"inputC":{"type":"forge:ore_dict","ore":"dustEnderPearl","count":8}}

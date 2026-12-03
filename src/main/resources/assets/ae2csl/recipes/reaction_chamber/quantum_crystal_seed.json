@@ -1,0 +1,14 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "ae2additions" }
+  ],
+  "type": "ae2additions:reaction_chamber",
+  "input_energy": 80000,
+  "input_fluid": { "amount": 1000, "ingredient": "quantum_infusion" },
+  "input_items": [
+    { "amount": 1, "ingredient": { "type": "forge:ore_dict", "ore": "dustSkyStone" } },
+    { "amount": 1, "ingredient": { "item": "ae2additions:quantum_infused_dust" } },
+    { "amount": 1, "ingredient": { "item": "ae2csl:nether_quartz_dust" } }
+  ],
+  "itemOutput": { "id": "ae2csl:quantum_crystal_seed", "count": 4 }
+}

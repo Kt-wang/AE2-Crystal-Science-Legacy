@@ -1,0 +1,17 @@
+{
+  "type": "ae2:inscriber",
+  "ingredients": {
+    "middle": {
+      "type": "forge:ore_dict",
+      "ore": "gemResonating"
+    },
+    "top": {
+      "item": "ae2csl:resonating_print_press"
+    }
+  },
+  "mode": "inscribe",
+  "result": {
+    "id": "ae2csl:resonating_circuit_print",
+    "count": 1
+  }
+}

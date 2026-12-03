@@ -35,11 +35,8 @@ public class AE2CSRecipeRegistry {
 
         // Circuit etcher recipes: discover every JSON in the directory so new processors
         // (AE2S concurrent, addon boards, ...) work without editing a filename list.
-        String[] etcherFallback = {
-            "accumulation_processor", "calculation_processor", "complex_link_processor",
-            "concurrent_processor", "ae2s_concurrent_processor", "energy_processor", "engineering_processor",
-            "logic_processor", "multidimensional_expansion_processor", "omni_link_processor",
-            "origination_processor", "quantum_processor", "resonating_processor", "simple_processor"
+        String[] etcherFallback = { "calculation_processor",            "concurrent_processor", "ae2s_concurrent_processor", "energy_processor", "engineering_processor",
+            "logic_processor",            "origination_processor", "quantum_processor", "resonating_processor", "simple_processor"
         };
         loadFiles("circuit_etcher", discoverRecipeNames(machineDir("circuit_etcher/"), etcherFallback),
             machineDir("circuit_etcher/"), ctx);
@@ -47,10 +44,8 @@ public class AE2CSRecipeRegistry {
         // Crystal pulverizer recipes
         String[] pulverizerFiles = {
             "certus_quartz_crystal", "certus_quartz_dust", "charged_certus_quartz_crystal",
-            "charged_certus_quartz_dust", "cobblestone", "copper_dust", "diamond_dust",
-            "ember_dust_from_original_crystal", "ember_dust_from_pure_crystal",
-            "emerald_dust", "ender_dust_from_pearl", "ender_dust_from_quartz",
-            "entro_dust", "flour", "fluix_dust", "gold_dust", "gravel", "gunpowder",
+            "charged_certus_quartz_dust", "cobblestone",            "ember_dust_from_original_crystal", "ember_dust_from_pure_crystal", "ender_dust_from_pearl", "ender_dust_from_quartz",
+            "entro_dust", "flour", "fluix_dust", "gravel", "gunpowder",
             "irradiated_crystal_dust", "nether_quartz_dust",
             "quantum_crystal_dust_from_crystal", "quantum_crystal_dust_from_ingot",
             "quantum_infused_dust", "red_sand", "redstone",
@@ -64,27 +59,20 @@ public class AE2CSRecipeRegistry {
         // Dropped the 1.21-only vanilla results (bell, budding_amethyst, crying_obsidian, heavy_core,
         // heart_of_the_sea): those items do not exist in 1.12.2, so the entries could only ever be
         // skipped by validateResultItem().
-        String[] aggregatorFallback = {
-            "accumulation_processor", "atomic_disassembler", "calculation_processor", "certus_quartz_seed",
-            "charged_certus_quartz_crystal", "chipped_budding_quartz",
-            "complex_link_processor", "concurrent_processor",
+        String[] aggregatorFallback = { "atomic_disassembler", "calculation_processor", "certus_quartz_seed",
+            "charged_certus_quartz_crystal", "chipped_budding_quartz", "concurrent_processor",
             "damaged_budding_quartz", "ember_crystal", "ember_seed",
-            "enchanted_book_of_ender_link", "ender_ingot", "ender_interface",
+            "enchanted_book_of_ender_link", "ender_interface",
             "ender_linker", "ender_quartz_seed", "end_stone",
             "energy_processor", "engineering_processor", "entro_budding_mostly",
-            "entro_crystal_seed_from_dust", "entro_crystal_seed_from_original_seed",
-            "ex_molecular_assembler", "extended_ender_interface",
-            "extended_integrated_interface", "extended_integrated_interface_from_extended_pattern_and_interface",
-            "extended_resonating_pattern_provider", "flawed_budding_quartz",
+            "entro_crystal_seed_from_dust", "entro_crystal_seed_from_original_seed", "extended_ender_interface",
+            "extended_integrated_interface",            "extended_resonating_pattern_provider", "flawed_budding_quartz",
             "flawless_budding_quartz", "fluix_crystal", "fluix_crystal_seed",
-            "fluix_pearl", "glow_ink_sac", "glowstone_dust", "gunpowder",
+            "fluix_pearl", "glowstone_dust", "gunpowder",
             "insulating_resin",
             "integrated_interface", "irradiated_seed", "logic_processor",
             "machine_frame_from_entro_ingot", "machine_frame_from_pure_entro_crystal",
-            "meka_tool", "meteor_seed", "multidimensional_expansion_processor",
-            "mysterious_cube", "nether_quartz_seed", "omni_link_processor",
-            "origination_processor", "overload_card", "purified_redstone_crystal_from_redstone_crystal",
-            "quantum_alloy", "quantum_processor", "quartz_oscillator_clock",
+            "meka_tool", "meteor_seed",            "mysterious_cube", "nether_quartz_seed",            "origination_processor", "overload_card", "purified_redstone_crystal_from_redstone_crystal", "quantum_processor", "quartz_oscillator_clock",
             "redstone", "redstone_crystal_seed", "resonating_crystal_dust",
             "resonating_drive", "resonating_linker", "resonating_memory_card",
             "resonating_pattern_converter", "resonating_pattern_provider",
